@@ -51,6 +51,10 @@ repos:
   # docs/decisions/; this covers the whole repo, for checking a link-heavy change before it's
   # committed. Needs lychee on PATH (`scoop install lychee`, `brew install lychee`, or a release
   # binary).
+  #
+  # gitleaks scans the staged changes and actionlint checks the workflows, each with the program on
+  # PATH. gitleaks-history scans every commit, by hand:
+  # `prek run --stage manual gitleaks-history`
   - repo: https://github.com/dconneely/hooks
     rev: 7c97245ef1fae31fc626ab0c69d1c0caaeb9a5c9 # frozen: v0.6.0
     hooks:
@@ -74,18 +78,9 @@ repos:
       - <<: *check-pii
         id: check-pii-history
       - id: check-links
-
-  # gitleaks-system, not the default gitleaks, which builds the binary from source with Go on
-  # first run: that produces an unsigned, reputation-less executable in AppData, which Windows
-  # Smart App Control blocks outright (os error 4551). Needs gitleaks on PATH (`scoop install
-  # gitleaks`, `brew install gitleaks`, or a release binary).
-  - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.1
-    hooks:
-      - id: gitleaks-system
-        # `gitleaks git --staged` reads the staged diff itself and takes at most one path, so
-        # passing it the changed filenames makes it exit with "accepts at most 1 arg(s)".
-        pass_filenames: false
+      - id: gitleaks
+      - id: gitleaks-history
+      - id: actionlint
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
@@ -118,13 +113,3 @@ repos:
     hooks:
       - id: shellcheck
         exclude: ^gradlew$
-
-  - repo: local
-    hooks:
-      # Checks the workflows, including ShellCheck on each `run:` step where ShellCheck is on PATH. Needs
-      # actionlint on PATH (`scoop install actionlint`).
-      - id: actionlint
-        name: actionlint (GitHub Actions workflows)
-        language: system
-        entry: actionlint
-        files: ^\.github/workflows/[^/]+\.ya?ml$
