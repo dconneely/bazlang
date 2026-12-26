@@ -43,8 +43,16 @@ repos:
   # doc-kit. The Java package name is allowed by each machine's patterns file instead, since a
   # skip can't cover a path. check-pii-files and check-pii-history run by hand:
   # `prek run --stage manual check-pii-files --all-files`, and the same for check-pii-history.
+  #
+  # check-links runs lychee on demand only (`prek run --stage manual check-links --all-files`), not
+  # on commit: external hosts fail for reasons unrelated to the change under review, and a hook that
+  # blocks a commit because someone else's server is down is a hook that gets bypassed.
+  # `.github/workflows/link-check.yml` runs the same flags nightly, scoped to docs/research/ and
+  # docs/decisions/; this covers the whole repo, for checking a link-heavy change before it's
+  # committed. Needs lychee on PATH (`scoop install lychee`, `brew install lychee`, or a release
+  # binary).
   - repo: https://github.com/dconneely/hooks
-    rev: e2b1dd1b9b6b72a44f9aecd3b9dc2afeca0e886f # frozen: v0.4.1
+    rev: 7c97245ef1fae31fc626ab0c69d1c0caaeb9a5c9 # frozen: v0.6.0
     hooks:
       - id: lint-commit-msg
       - id: format-markdown
@@ -65,6 +73,7 @@ repos:
         id: check-pii-files
       - <<: *check-pii
         id: check-pii-history
+      - id: check-links
 
   # gitleaks-system, not the default gitleaks, which builds the binary from source with Go on
   # first run: that produces an unsigned, reputation-less executable in AppData, which Windows
@@ -109,22 +118,6 @@ repos:
     hooks:
       - id: shellcheck
         exclude: ^gradlew$
-
-  # Link rot, on demand only: `pre-commit run --hook-stage manual lychee`. Deliberately NOT on
-  # commit - external hosts fail for reasons unrelated to the change under review, and a hook that
-  # blocks a commit because someone else's server is down is a hook that gets bypassed.
-  # `.github/workflows/link-check.yml` runs the same flags nightly, scoped to docs/research/ and
-  # docs/decisions/; this manual stage covers the whole repo, for checking a link-heavy change before
-  # it's committed.
-  #
-  # --method get, not the default HEAD: some hosts answer HEAD with an error and GET with 200.
-  # Needs lychee on PATH (`scoop install lychee`, `brew install lychee`, or a release binary).
-  - repo: https://github.com/lycheeverse/lychee
-    rev: lychee-v0.24.2
-    hooks:
-      - id: lychee-system
-        stages: [manual]
-        args: [--no-progress, --method, get, --max-concurrency, "4"]
 
   - repo: local
     hooks:
