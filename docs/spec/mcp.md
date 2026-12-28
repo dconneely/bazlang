@@ -18,7 +18,7 @@ For example, to register it with Claude Code (use an absolute jar path, since th
 the server from any directory):
 
 ```bash
-claude mcp add bazlang -- java -cp /path/to/play-bazlang/app-bazlang/build/libs/bazlang-1.0.0-SNAPSHOT.jar com.davidconneely.bazlang.mcp.McpServer
+claude mcp add bazlang -- java -cp /path/to/bazlang/app-bazlang/build/libs/bazlang-1.0.0-SNAPSHOT.jar com.davidconneely.bazlang.mcp.McpServer
 ```
 
 Rebuild the jar after changing the source; the client keeps running whatever jar it finds. If
