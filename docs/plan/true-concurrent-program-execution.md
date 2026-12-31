@@ -24,7 +24,7 @@ need revisiting here.
 
 ## What's still missing
 
-- **`ProgramLine.cachedFlatStatements`'s lazy-init is a plain, unsynchronized field.** Two threads
+- **`ProgramLine.cachedFlatStatements`'s lazy-init is a plain, unsynchronised field.** Two threads
   reaching a not-yet-lowered line of the same `Program` at the same moment have no visibility
   guarantee under the Java Memory Model - one could observe a stale or partially-published
   reference. Needs to become a `volatile` field, an `AtomicReference`, or a lock-guarded check

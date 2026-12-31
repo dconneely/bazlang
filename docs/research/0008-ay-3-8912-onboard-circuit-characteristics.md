@@ -22,7 +22,7 @@ does (see [`docs/research/0007`](0007-zx-spectrum-beeper-output-smoothing.md)).
 The ZX Spectrum 128K family's own board, however, does put real circuitry between the AY chip and
 the final audio output: two cascaded BJT amplifier stages (`TR4`, `TR5`, both BC549) with
 AC-coupling capacitors between them (100nF, seen as `C39`/`C40` on the +3 schematic), feeding an
-output coupling capacitor (`C38`, 1uF) toward the RF modulator. This is confirmed directly from two
+output coupling capacitor (`C38`, 1uF) towards the RF modulator. This is confirmed directly from two
 real schematic crops (`+3.png`, the original Amstrad-designed +2A/+3 "Z70830" board; `+3B.png`, the
 corrected +2B "Z70833" board) hosted at the source cited below, both read directly as images.
 
@@ -60,7 +60,7 @@ certain boards, not a universal characteristic worth deliberately reproducing.
   - `+3.png` (original, faulty Z70830 board): shows `TR5` (BC549) as a first amplifier stage, biased
     by `R42`/`R43`, with its collector load `R62`; AC-coupled via `C40` (100nF) to a second stage
     `TR4` (BC549) biased by `R63`/`R64`, with collector-side resistors `R65`/`R66`/`R67`; a further
-    100nF cap `C39` and a 1uF output capacitor `C38` (with `R72`) lead off toward what the
+    100nF cap `C39` and a 1uF output capacitor `C38` (with `R72`) lead off towards what the
     associated article identifies as the RF modulator, alongside a small diode cluster (`D36`-`D38`)
     near the 0V rail. A 6MHz crystal (`XL3`) with `C32`/`C33`/`C37` appears on the same crop, likely
     serving clock generation elsewhere on the board rather than the audio signal path itself - not

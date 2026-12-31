@@ -112,7 +112,7 @@ example directory the way `load_file`'s bare names are (matching the plain `SAVE
 a full or relative path, and it does not flush queued input, since it doesn't touch the loaded
 programme.
 
-`load_file`/`save_file`'s `path` is embedded into a synthesized `LOAD "..."`/`SAVE "..."` statement,
+`load_file`/`save_file`'s `path` is embedded into a synthesised `LOAD "..."`/`SAVE "..."` statement,
 with embedded `"` characters escaped (doubled, matching the language's own string-literal escape) so
 a quote in `path` can't close the literal early and let the rest of `path` be parsed as further
 `:`-separated BASIC statements. A `path` containing a line break is rejected outright (`isError`),

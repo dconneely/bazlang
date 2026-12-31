@@ -1,7 +1,7 @@
 package com.davidconneely.bazlang.mcp;
 
 /**
- * Serializes a {@link JsonValue} tree to compact JSON text (RFC 8259), hand-written so the {@code
+ * Serialises a {@link JsonValue} tree to compact JSON text (RFC 8259), hand-written so the {@code
  * mcp} package has no external dependency.
  */
 public final class JsonWriter {
@@ -9,9 +9,9 @@ public final class JsonWriter {
   private JsonWriter() {}
 
   /**
-   * Serializes a value tree to compact JSON text.
+   * Serialises a value tree to compact JSON text.
    *
-   * @param value the value to serialize.
+   * @param value the value to serialise.
    * @return the JSON text.
    */
   public static String write(JsonValue value) {

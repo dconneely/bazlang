@@ -30,7 +30,7 @@ class JsonCodecTest {
     assertEquals(1, obj.getInt("a", -1));
     assertEquals(3, obj.getArray("b").size());
     assertEquals(true, obj.getObject("c").getBoolean("d", false));
-    // Round-trip: re-serializing the parsed tree reproduces the same text, key order preserved.
+    // Round-trip: re-serialising the parsed tree reproduces the same text, key order preserved.
     assertEquals(text, JsonWriter.write(value));
   }
 

@@ -309,7 +309,7 @@ public final class CellBuffer {
   /**
    * Returns whether the pixel at (x, y) maps to a cell within this buffer. Uses Math.abs to make
    * the bounds check symmetric around the origin, which implements the documented
-   * negative-coordinate mirroring behavior.
+   * negative-coordinate mirroring behaviour.
    *
    * @param x pixel x-coordinate.
    * @param y pixel y-coordinate.

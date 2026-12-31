@@ -148,7 +148,7 @@ public class StatementExecutor {
    * Executes a single lowered statement.
    *
    * @param stmt the statement to execute.
-   * @return how execution should proceed afterward.
+   * @return how execution should proceed afterwards.
    */
   public ControlFlow execute(Stmt stmt) {
     ControlFlow flow = ControlFlow.CONTINUE;
@@ -1004,7 +1004,7 @@ public class StatementExecutor {
                   speaker.drainPlay();
                   wasSounding = false;
                 }
-                // Nothing playing right now, but this session stays alive rather than exiting
+                // Nothing is playing, but this session stays alive rather than exiting
                 // -- exiting here would race executeAplayStmt's isAlive() check: a channel
                 // replace targeted at this (still nominally "live") session could land after
                 // the thread has already decided to exit but before it actually terminates,

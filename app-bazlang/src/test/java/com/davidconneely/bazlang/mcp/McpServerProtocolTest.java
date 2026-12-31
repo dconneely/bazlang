@@ -620,7 +620,7 @@ class McpServerProtocolTest {
 
   @Test
   void loadFileAndSaveFileEscapeEmbeddedQuotesRatherThanInjectingStatements() throws Exception {
-    // A path containing an unescaped '"' used to close the synthesized LOAD "..."/SAVE "..."
+    // A path containing an unescaped '"' used to close the synthesised LOAD "..."/SAVE "..."
     // literal early, letting the rest of the path be parsed as further ':'-separated BASIC
     // statements - e.g. this exact path would execute NEW as a second statement if unescaped.
     String maliciousPath = "nonexistent\" : NEW : REM ";

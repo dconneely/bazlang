@@ -10,11 +10,11 @@ import java.util.List;
 
 /**
  * MCP (Model Context Protocol) server entrypoint: a newline-delimited JSON-RPC 2.0 stdio server
- * exposing the {@link McpTools} catalog over one shared {@link DebugEngine} instance - one implicit
- * debugging session per server subprocess. Targets the stateless 2026-07-28 protocol revision, and
- * also answers the legacy {@code initialize} handshake for the legacy revisions listed in {@link
- * #LEGACY_PROTOCOL_VERSIONS}. See docs/spec/mcp.md for the full protocol surface, tool catalog, and
- * known limitations.
+ * exposing the {@link McpTools} catalogue over one shared {@link DebugEngine} instance - one
+ * implicit debugging session per server subprocess. Targets the stateless 2026-07-28 protocol
+ * revision, and also answers the legacy {@code initialize} handshake for the legacy revisions
+ * listed in {@link #LEGACY_PROTOCOL_VERSIONS}. See docs/spec/mcp.md for the full protocol surface,
+ * tool catalogue, and known limitations.
  */
 public final class McpServer {
 

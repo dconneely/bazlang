@@ -21,7 +21,7 @@ program line as its `IF`. Its manual states the complete rule: "the statement is
 `IF`-`THEN`-`ELSE` structure. If the condition after `IF` is false, the statements after `THEN` are
 not executed, but continue after the nearest `ELSE`. Before `ELSE` there must be `:`" - and nothing
 else. No `ENDIF`/`END IF` keyword exists anywhere in the manual. What secondary sources describe as
-"multiline `IF THEN ELSE`" is a display artifact: Beta BASIC's `LIST FORMAT 2` editor mode
+"multiline `IF THEN ELSE`" is a display artefact: Beta BASIC's `LIST FORMAT 2` editor mode
 auto-indents a single logical, colon-joined line across several screen lines - the same indentation
 it applies to `FOR` loops and `DEF PROC`/`END PROC` bodies - not a genuine block construct. One
 further quirk: "If `ELSE` was used without `IF`, it functions as `REM`" - a stray, unmatched `ELSE`
@@ -326,9 +326,9 @@ matching how it's used everywhere else in the language today.
 ### Mallard BASIC (not Sinclair-heritage - see `0006`)
 
 - <https://archive.org/details/Mallard-BASIC> - full text (see `0004`'s Evidence for the exact
-  item-filename gotcha). The manual's own words, quoted in full: "Note that, as for `IF...THEN`, the
-  whole structure of `IF...THEN...ELSE` must be on a single program line (though this can flow onto
-  several screen lines)." Confirms `IF...THEN...ELSE`, nestable via colon-chained `ELSE`, but
+  item-filename pitfall). The manual's own words, quoted in full: "Note that, as for `IF...THEN`,
+  the whole structure of `IF...THEN...ELSE` must be on a single program line (though this can flow
+  onto several screen lines)." Confirms `IF...THEN...ELSE`, nestable via colon-chained `ELSE`, but
   single-line only - no block form, no `ENDIF`/`END IF` at all.
 
 ### Pascalated ZX BASIC (see `0006`)

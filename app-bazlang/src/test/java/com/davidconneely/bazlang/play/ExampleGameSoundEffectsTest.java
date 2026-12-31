@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
  * Verifies the exact {@code APLAY} DSL strings used in the example games (converted from the
  * original blocking {@code BEEP} sound effects) reproduce the intended pitch sequence exactly.
  * Durations are deliberately only approximated to the nearest achievable duration code at {@code
- * T240} (the DSL's coarser, quantized durations can't reproduce arbitrary BEEP-second values
+ * T240} (the DSL's coarser, quantised durations can't reproduce arbitrary BEEP-second values
  * exactly) - but pitch fidelity is verified precisely here rather than trusted from hand
  * arithmetic, since a wrong semitone would be an audible, silent-until-heard regression (most
  * notably hangman's losing sting, which quotes a real piece and would simply be wrong, rather than

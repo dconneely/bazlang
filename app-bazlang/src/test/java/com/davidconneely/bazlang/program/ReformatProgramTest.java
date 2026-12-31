@@ -47,7 +47,7 @@ class ReformatProgramTest extends BaseProgramTest {
     assertEquals("IF a = 1 THEN GO TO 100", state.program().get(10).sourceText());
     assertEquals("FOR i = 1 TO 10 STEP 2", state.program().get(20).sourceText());
     assertEquals(
-        "REM this is a comment", state.program().get(30).sourceText()); // REM is capitalized
+        "REM this is a comment", state.program().get(30).sourceText()); // REM is capitalised
   }
 
   @Test

@@ -130,7 +130,7 @@ final class McpDebugAdapter {
   /**
    * Formats {@code raw} as a BazLang string literal (doubling embedded quotes, per the grammar's
    * {@code STR_LITERAL} escape - see {@code AstLowering.parseStrLiteral}), for embedding a
-   * caller-supplied value into a synthesized immediate statement such as {@code LOAD "..."}.
+   * caller-supplied value into a synthesised immediate statement such as {@code LOAD "..."}.
    * Without this, an unescaped {@code "} in {@code raw} would close the literal early and let the
    * rest of {@code raw} be parsed as further {@code :}-separated BASIC statements (e.g. a path of
    * {@code x" : NEW : REM } would silently wipe the loaded programme). Returns {@code null} if

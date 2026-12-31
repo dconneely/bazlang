@@ -22,7 +22,7 @@ production, only explain it.
 #### Expression precedence
 
 The resulting precedence order, as a plain reference table for BazLang programmers, is in
-[language.md](language.md#math) - this subsection covers the mechanism, not the outcome; don't let
+[language.md](language.md#maths) - this subsection covers the mechanism, not the outcome; don't let
 the two drift apart, and don't look here for the current alternative order - `numExpr` in
 `BazLang.g4` is that order's only source of truth.
 
@@ -454,7 +454,7 @@ effect:
   narrow dependency, and why a `ProgramLine`'s cached `Stmt` list is still bound to whichever
   allocator lowered it - see "State lifecycle" above. Sessions sharing a `Program` must still take
   turns: `Program`'s id tables use thread-safe collections, but `ProgramLine.cachedFlatStatements`'s
-  lazy first-write is a plain, unsynchronized field - true concurrent execution of a shared
+  lazy first-write is a plain, unsynchronised field - true concurrent execution of a shared
   `Program` remains future work, not attempted here.
 - **Literal and operator resolution at lowering time**: `AstLowering` resolves numeric, binary, and
   string literals, and arithmetic/comparison operators (`Op`), once when lowering a parse tree to

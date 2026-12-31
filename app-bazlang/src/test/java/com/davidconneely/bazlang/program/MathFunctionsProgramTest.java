@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-/** Tests exercising built-in math, trig, exponential, log, and random functions. */
+/** Tests exercising built-in maths, trig, exponential, log, and random functions. */
 class MathFunctionsProgramTest extends BaseProgramTest {
 
   @ParameterizedTest

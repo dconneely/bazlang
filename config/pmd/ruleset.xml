@@ -83,7 +83,7 @@
         <exclude name="DoNotTerminateVM"/>
         <!-- Intentional: ignoring non-critical exceptions -->
         <exclude name="EmptyCatchBlock"/>
-        <!-- Exceptions don't need serialization -->
+        <!-- Exceptions don't need serialisation -->
         <exclude name="MissingSerialVersionUID"/>
         <!-- Sometimes necessary to clear references -->
         <exclude name="NullAssignment"/>

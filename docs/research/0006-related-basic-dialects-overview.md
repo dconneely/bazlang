@@ -19,7 +19,7 @@ It also exists to make the _next_ feature-across-dialects research note (this on
 `DEF PROC`, `DEF FN`, `WHILE`/`REPEAT`, `IF`/`ELSE` - the next might be `FOR`/`NEXT` variations,
 arrays, error handling, `PRINT`/output formatting, or anything else) faster to start: "Primary
 sources by dialect" below is a working URL and a fetch method per dialect, not just a description,
-and "Fetch technique notes" records reusable gotchas so they don't have to be rediscovered.
+and "Fetch technique notes" records recurring pitfalls so they don't have to be rediscovered.
 
 ## Finding
 
@@ -309,7 +309,7 @@ the workaround.
   `_djvu.txt`) - check an archive.org item's own `docs/manuals/index.html`-style listing (if the
   item has one) for this kind of native plain-text release before falling back to full-book OCR
   text.
-- **Search-engine-summarized "quotes" are not evidence on their own.** A search result once
+- **Search-engine-summarised "quotes" are not evidence on their own.** A search result once
   fabricated a full "grade calculator" COMAL example around a keyword (`ELIF`) that did turn out to
   be genuine - the keyword being right didn't make the example real. Verify anything a Finding
   depends on against a primary source before treating it as settled, and say clearly in Evidence

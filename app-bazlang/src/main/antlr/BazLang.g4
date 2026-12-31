@@ -414,7 +414,7 @@ VAL      : 'VAL';
 VAL_STR  : 'VAL$';
 XATTR    : 'XATTR';
 
-// Identifiers - matched case-insensitively, normalized to uppercase
+// Identifiers - matched case-insensitively, normalised to uppercase
 STR_IDENTIFIER
     : [A-Z][A-Z0-9_]*'$'
     ;

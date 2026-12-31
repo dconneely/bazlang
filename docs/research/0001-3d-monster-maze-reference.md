@@ -63,7 +63,7 @@ each passage is exactly one cell wide (no 2x2 empty rooms).
 
 ### Rex AI
 
-Moves toward the player at half speed while the player is moving, quarter speed while stationary.
+Moves towards the player at half speed while the player is moving, quarter speed while stationary.
 Computes the N-S and W-E position difference and tries to close the larger one first, falling back
 to the other axis if blocked - axis-priority pursuit, not pathfinding. Only ever seen face-on
 (always approaching the player), so sprites never need drawing from behind.

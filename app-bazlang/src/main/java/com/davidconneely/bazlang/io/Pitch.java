@@ -1,7 +1,7 @@
 package com.davidconneely.bazlang.io;
 
 /**
- * Equal-temperament pitch math shared by {@code BEEP} and {@code PLAY}, anchored at middle C
+ * Equal-temperament pitch maths shared by {@code BEEP} and {@code PLAY}, anchored at middle C
  * (concert pitch, A4 = 440Hz). Both statements express pitch as semitones relative to this same
  * reference, so extracting it here (rather than duplicating it per-statement) keeps their tuning
  * identical by construction.

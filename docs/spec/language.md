@@ -57,7 +57,7 @@ However, the names of strings and character arrays would clash. So there cannot 
 
 ## Operators
 
-### Math
+### Maths
 
 | Operator    | Action           | Priority    |
 | :---------- | :--------------- | :---------- |
@@ -275,7 +275,7 @@ current pixel state (which is slightly confusing, but consistent with the Sincla
 - **`DEF FN name(param1, ...) = expr`**: Define a single-line custom function.
 - **`FN name(arg1, ...)`**: Call a custom function.
 
-### Math functions
+### Maths functions
 
 - **`ABS x`**: Absolute value.
 - **`ATTR(row, col)`**: Sinclair Spectrum attribute byte at `(row, col)` computed as

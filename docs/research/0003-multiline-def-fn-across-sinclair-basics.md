@@ -37,7 +37,7 @@ you are able to return a value from the procedure." Rather than a `RETURN`/`RETu
 `CALL`-defined procedure gets an **implicit `result`/`result$` variable**, auto-created on entry and
 whatever it holds on exit is the returned value - no explicit return statement anywhere in the body.
 Of every multi-line-function mechanism found across all eight dialects surveyed (BBC's bare `=`,
-QL/COMAL/Boriel's `RETURN`-generalizes-`PROC`, and this), SpecBAS's implicit named-variable approach
+QL/COMAL/Boriel's `RETURN`-generalises-`PROC`, and this), SpecBAS's implicit named-variable approach
 is the only one that needs no dedicated return statement at all.
 
 The other four dialects keep `DEF FN` (or `DEFFN`/`DEFPROC`+something) as a **strictly single-line,
@@ -69,9 +69,9 @@ elaborate multi-line `PROC` systems:
 **Implication for BazLang:** the `DEF FN`-shaped `DEF PROC` design already discussed against
 `docs/plan/README.md` (value-only params shadowing globals, no reference parameters) runs the
 comparison in reverse from every extended dialect here. QL SuperBASIC, COMAL, and Boriel all built
-their multi-line function by _generalizing PROC to require a return value_; SpecBAS built a parallel
+their multi-line function by _generalising PROC to require a return value_; SpecBAS built a parallel
 but separate `CALL` construct to do the same job by implicit variable rather than statement. The
-design under discussion for BazLang instead proposes _generalizing FN's existing value-only
+design under discussion for BazLang instead proposes _generalising FN's existing value-only
 shadowing to a statement body, without adding a return value_ (since a `DEF PROC` isn't a function).
 SAM Coupé's and NextBASIC's explicit choice to leave `DEFFN`/`DEF FN` single-expression and compose
 or use `PROC`'s own multi-return mechanism instead is the clearest existing precedent for keeping
@@ -222,7 +222,7 @@ later than 3.0/4.0 turns up (see Open questions).
   single-line - does a Beta BASIC revision later than 3.0/4.0 document an actual multi-line
   `DEF FN`?
 - Given Beta BASIC's confirmed paren-free `DEF PROC param1 param2` syntax, does `DEF FN` share it,
-  or does `DEF FN` keep the classic Sinclair `DEF FN name(params)=expr` parenthesized form even if
+  or does `DEF FN` keep the classic Sinclair `DEF FN name(params)=expr` parenthesised form even if
   Beta BASIC's own `DEF PROC` doesn't? No worked `DEF FN` example with parameters turned up in
   either Beta BASIC manual read here.
 - NextBASIC's "legacy `DEF FN`... `DEFADD` system variable" footnote implies 48K-era Spectrum BASIC

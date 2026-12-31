@@ -138,8 +138,8 @@ small purpose-built BazLang fixtures inline in the test class, in the same style
 `inputs`/`inkey`/`uinkey` queues over several turns. Assert on specific resulting state (a score
 variable, a win/lose flag, a cell at a known position) rather than a whole-screen snapshot, matching
 the exact-assertion style every other program-level test already uses rather than introducing
-snapshot or tolerance-based testing. Downgraded from high 2026-09-07: other work takes priority
-right now, not a flaw in the item itself.
+snapshot or tolerance-based testing. Downgraded from high 2026-09-07: other work currently takes
+priority, not a flaw in the item itself.
 
 ## MCP: true `tools/call` cancellation
 
@@ -240,7 +240,7 @@ picking the terminator/nesting shape deliberately when this is implemented, not 
 **Type:** feature - **Importance:** low - **Effort:** high
 
 Multi-line procedures with parameters passed by value or reference, and local variable namespaces
-(using `LOCAL`). Shifts BazLang from a flat line-number-based execution flow toward a modern,
+(using `LOCAL`). Shifts BazLang from a flat line-number-based execution flow towards a modern,
 block-structured language. The largest language item: needs a call stack with local frames layered
 over the current global variable model, and interacts with `GOSUB`, `CLEAR`, and the variable
 reference caching described in `docs/spec/architecture.md`. Downgraded from high 2026-08-30:
@@ -266,7 +266,7 @@ separate mechanisms the way BazLang's own design already does.
 
 `ExpressionEvaluator` still holds `ThreadLocal<DecimalFormat> SCI_FORMAT`/`DEC_FORMAT` for number
 formatting, implying concurrent execution is supported - but nothing else in `EvalState` (the
-`forLoops` map, the GOSUB return stack, `ProgramLine.cachedFlatStatements`'s plain, unsynchronized
+`forLoops` map, the GOSUB return stack, `ProgramLine.cachedFlatStatements`'s plain, unsynchronised
 first-write) is safe to touch from more than one thread at a time either. AST nodes' variable ids
 are immutable now (see `docs/spec/architecture.md`), which was one barrier to sharing but was never
 the only one. If execution is genuinely single-threaded (it appears to be), a plain field replaces
@@ -279,7 +279,7 @@ those two `ThreadLocal`s.
 See [the plan note](true-concurrent-program-execution.md) - sequential reuse of a compiled `Program`
 across `EvalState`s is done (`EvalState(Program)`, `Program` now the id authority); this item is the
 narrower remaining gap - two sessions actually executing the same `Program` on separate threads at
-once, which `ProgramLine.cachedFlatStatements`'s unsynchronized lazy-init doesn't yet support.
+once, which `ProgramLine.cachedFlatStatements`'s unsynchronised lazy-init doesn't yet support.
 Revisit only if a concrete need for true concurrency (not just reuse) appears.
 
 ## Define which operations force a terminal render

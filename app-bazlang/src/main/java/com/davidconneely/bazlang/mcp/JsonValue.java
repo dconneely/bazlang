@@ -8,7 +8,7 @@ import java.util.Map;
 /**
  * A minimal, hand-rolled JSON value model - no external dependency. Covers exactly what the MCP
  * JSON-RPC layer needs: objects (insertion-ordered, for deterministic output), arrays, strings,
- * numbers, booleans, and null. Parsed with {@link JsonParser}, serialized with {@link JsonWriter}.
+ * numbers, booleans, and null. Parsed with {@link JsonParser}, serialised with {@link JsonWriter}.
  */
 public sealed interface JsonValue {
 
@@ -193,7 +193,7 @@ public sealed interface JsonValue {
 
   /**
    * A JSON number. {@code raw} holds the exact source text when this value came from {@link
-   * JsonParser} (so re-serializing an id/argument round-trips byte-for-byte); it is {@code null}
+   * JsonParser} (so re-serialising an id/argument round-trips byte-for-byte); it is {@code null}
    * for numbers built programmatically, in which case {@link JsonWriter} formats {@code value}
    * canonically.
    *

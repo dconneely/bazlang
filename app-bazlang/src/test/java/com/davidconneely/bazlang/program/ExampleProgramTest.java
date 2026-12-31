@@ -68,7 +68,7 @@ class ExampleProgramTest extends BaseProgramTest {
 
   @Test
   void testMandelbrot() {
-    // A small 16x16 Mandelbrot ASCII renderer to stress loop nesting and float math
+    // A small 16x16 Mandelbrot ASCII renderer to stress loop nesting and float maths
     runProgram(
         """
         10 LET XMIN=-2

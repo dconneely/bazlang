@@ -654,7 +654,7 @@ public class ExpressionEvaluator {
    * Evaluates a string as a numeric expression. Used by VAL and numeric INPUT. Per Sinclair ZX
    * BASIC, this parses and evaluates the full expression, fresh every call - see the
    * IMPROVEMENTS.md note "VAL / VAL$ / INPUT parse at runtime - intentional" for why this must not
-   * be memoized on the AST node the way literals are.
+   * be memoised on the AST node the way literals are.
    *
    * @param exprStr the expression string to evaluate
    * @return the numeric result

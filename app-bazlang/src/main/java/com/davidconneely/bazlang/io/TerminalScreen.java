@@ -137,11 +137,11 @@ public class TerminalScreen extends AbstractCellBufferedScreen {
 
     final var out = engine.writer();
     final var frame = new StringBuilder(4096);
-    // ?2026h: synchronized output start, ?25l: hide cursor, ?7l: disable auto-wrap
+    // ?2026h: synchronised output start, ?25l: hide cursor, ?7l: disable auto-wrap
     frame.append("\033[?2026h\033[?25l\033[?7l");
     renderer.renderContentRows(frame, cellBuffer, rowsToRender, colsToRender);
     renderInputRows(frame, rowsToRender, termWidth);
-    // ?2026l: synchronized output end, ?7h: enable auto-wrap
+    // ?2026l: synchronised output end, ?7h: enable auto-wrap
     frame.append("\033[?7h\033[?2026l");
     out.print(frame.toString());
     out.flush();

@@ -35,11 +35,11 @@ assert exact screen/variable state, and component tests assert exact values.
 
 - **Real audio device output.** `JavaSoundSpeaker`'s actual `javax.sound.sampled` playback (the tone
   synthesis behind `BEEP`/`PLAY`/`APLAY`) is not exercised end-to-end - there is no audio device in
-  CI. `JavaSoundSpeakerTest` covers the pure pitch-to-Hz and square-wave-averaging math in isolation
-  instead; the `StatementExecutor`-level DSL parsing, scheduling, and BREAK-handling logic that sits
-  above the device is fully covered by `PlayParserTest`/`PlaySequencerTest`/the program-level
-  `Play`/`Beep` tests, since all of that runs through the headless-testable `VirtualSpeaker` no-op
-  default.
+  CI. `JavaSoundSpeakerTest` covers the pure pitch-to-Hz and square-wave-averaging maths in
+  isolation instead; the `StatementExecutor`-level DSL parsing, scheduling, and BREAK-handling logic
+  that sits above the device is fully covered by `PlayParserTest`/`PlaySequencerTest`/the
+  program-level `Play`/`Beep` tests, since all of that runs through the headless-testable
+  `VirtualSpeaker` no-op default.
 - **Interactive terminal rendering.** `TerminalScreen`'s raw-mode JLine wiring (window resize
   handling, real ANSI escape sequences) is not tested headlessly for the same reason `lib-repl`
   isn't: it requires a real terminal. `StreamScreen` and `MockScreen` carry the headless-testable

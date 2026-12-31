@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Tests {@link JavaSoundSpeaker#frequencyForPitch}, {@link JavaSoundSpeaker#squareWaveAverage}, and
- * {@link JavaSoundSpeaker#applyBeepEdgeFilter} - pure math behind {@code BEEP}/{@code PLAY} real
+ * {@link JavaSoundSpeaker#applyBeepEdgeFilter} - pure maths behind {@code BEEP}/{@code PLAY} real
  * playback - package-visible specifically so they're unit-testable without an audio device (see
  * their own Javadoc).
  */
@@ -20,7 +20,7 @@ class JavaSoundSpeakerTest {
 
   @Test
   void pitchNinePositiveIsConcertA() {
-    // A4 (concert pitch, 440Hz) is 9 semitones above middle C - a real-world sanity check for the
+    // A4 (concert pitch, 440Hz) is 9 semitones above middle C - a real-world cross-check for the
     // 2^(pitch/12) formula, not just an internal round-trip against itself.
     assertEquals(440.0, JavaSoundSpeaker.frequencyForPitch(9), 0.01);
   }
@@ -73,7 +73,7 @@ class JavaSoundSpeakerTest {
 
   @Test
   void applyBeepEdgeFilterMovesTowardIdealWithoutJumpingStraightToIt() {
-    // A single step from silence toward a fully-high sample should land strictly between the two,
+    // A single step from silence towards a fully-high sample should land strictly between the two,
     // not snap straight to 1.0 - the whole point of rounding the edge rather than switching
     // instantaneously.
     final double afterOneStep = JavaSoundSpeaker.applyBeepEdgeFilter(0.0, 1.0);
