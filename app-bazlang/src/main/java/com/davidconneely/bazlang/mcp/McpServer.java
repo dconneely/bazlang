@@ -32,7 +32,7 @@ public final class McpServer {
   private static final String SERVER_NAME = "bazlang-mcp";
   private static final String SERVER_VERSION = "1.0.0";
   private static final String INSTRUCTIONS =
-      "Debug BazLang programmes: load a programme, set breakpoints, step through "
+      "Debug BazLang programs: load a program, set breakpoints, step through "
           + "execution, and inspect state via the bazlang_* tools.";
   private static final String META_PROTOCOL_VERSION_KEY = "io.modelcontextprotocol/protocolVersion";
   private static final String META_SERVER_INFO_KEY = "io.modelcontextprotocol/serverInfo";

@@ -82,7 +82,7 @@ final class McpDebugAdapter {
           yield error("action=load_source requires 'source'");
         }
         engine.loadSource(source);
-        yield success("Loaded programme (" + countLines(source) + " lines)", null);
+        yield success("Loaded program (" + countLines(source) + " lines)", null);
       }
       case "save_file" -> {
         String path = a.getString("path");
@@ -133,10 +133,10 @@ final class McpDebugAdapter {
    * caller-supplied value into a synthesised immediate statement such as {@code LOAD "..."}.
    * Without this, an unescaped {@code "} in {@code raw} would close the literal early and let the
    * rest of {@code raw} be parsed as further {@code :}-separated BASIC statements (e.g. a path of
-   * {@code x" : NEW : REM } would silently wipe the loaded programme). Returns {@code null} if
-   * {@code raw} contains a line break, which a BazLang string literal cannot represent at all
-   * (STR_LITERAL excludes {@code \r}/{@code \n} outright, with no escape for them) - the caller
-   * must reject the value rather than embed it.
+   * {@code x" : NEW : REM } would silently wipe the loaded program). Returns {@code null} if {@code
+   * raw} contains a line break, which a BazLang string literal cannot represent at all (STR_LITERAL
+   * excludes {@code \r}/{@code \n} outright, with no escape for them) - the caller must reject the
+   * value rather than embed it.
    */
   private static String toBasicStringLiteral(String raw) {
     if (raw.indexOf('\n') >= 0 || raw.indexOf('\r') >= 0) {
@@ -155,7 +155,7 @@ final class McpDebugAdapter {
     return switch (action) {
       case "run" -> {
         if (engine.state().program().isEmpty()) {
-          yield error("no programme loaded");
+          yield error("no program loaded");
         }
         yield pauseResultResponse(engine.run(timeoutMs(a)));
       }
@@ -173,13 +173,13 @@ final class McpDebugAdapter {
       }
       case "step_into" -> {
         if (!engine.isPaused()) {
-          yield error("not paused at a breakpoint; step_into requires a paused programme");
+          yield error("not paused at a breakpoint; step_into requires a paused program");
         }
         yield pauseResultResponse(engine.stepInto(timeoutMs(a)));
       }
       case "step_over" -> {
         if (!engine.isPaused()) {
-          yield error("not paused at a breakpoint; step_over requires a paused programme");
+          yield error("not paused at a breakpoint; step_over requires a paused program");
         }
         yield pauseResultResponse(engine.stepOver(timeoutMs(a)));
       }

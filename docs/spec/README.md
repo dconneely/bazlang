@@ -1,12 +1,12 @@
 # Specification
 
-BazLang's behaviour contract: what the interpreter does, and what a BazLang programme or an MCP
-client may rely on. **This file holds none of that contract directly** - it is an index, stating
-only scope, the unspecified boundary, and which member covers what. If you're about to write a
-behaviour or architecture fact _here_, it belongs in one of the three members below instead; this
-file only ever names them, never substitutes for them. The specification is a small tree, not one
-document, because BazLang programmers, interpreter implementers, and MCP client developers need it
-organised differently.
+BazLang's behaviour contract: what the interpreter does, and what a BazLang program or an MCP client
+may rely on. **This file holds none of that contract directly** - it is an index, stating only
+scope, the unspecified boundary, and which member covers what. If you're about to write a behaviour
+or architecture fact _here_, it belongs in one of the three members below instead; this file only
+ever names them, never substitutes for them. The specification is a small tree, not one document,
+because BazLang programmers, interpreter implementers, and MCP client developers need it organised
+differently.
 
 Requirement keywords - MUST, MUST NOT, SHOULD, SHOULD NOT, MAY - are used as defined in
 [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) where the member documents use them. Use them for

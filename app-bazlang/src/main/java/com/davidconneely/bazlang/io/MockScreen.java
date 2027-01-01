@@ -277,7 +277,7 @@ public class MockScreen extends AbstractCellBufferedScreen {
 
   /**
    * Discards all queued {@code INKEY$}/{@code UINKEY$}/{@code INPUT} text without consuming it.
-   * Used when switching to a different programme, so input queued for one programme can never be
+   * Used when switching to a different program, so input queued for one program can never be
    * silently consumed by a different one that happens to read a different input primitive.
    */
   public void clearInputQueues() {

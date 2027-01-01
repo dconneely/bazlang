@@ -1,8 +1,8 @@
 # McpServer
 
-`McpServer` is a native MCP (Model Context Protocol) server exposing BazLang programme debugging as
-JSON-RPC tools, so any MCP client can attach directly and drive a running programme. `McpServer` is
-a thin JSON-RPC adapter over [`DebugEngine`](architecture.md), which owns the interpreter,
+`McpServer` is a native MCP (Model Context Protocol) server exposing BazLang program debugging as
+JSON-RPC tools, so any MCP client can attach directly and drive a running program. `McpServer` is a
+thin JSON-RPC adapter over [`DebugEngine`](architecture.md), which owns the interpreter,
 breakpoints, and mock screen for the session.
 
 ## Running the server
@@ -29,7 +29,7 @@ clients reject the stream.
 
 The server prints one line to stderr on startup (agents should ignore stderr) and then waits on
 stdin for newline-delimited JSON-RPC requests. There is no `+READY` line and no preload-by-argument
-mode - load a programme with the `bazlang_program` tool once connected.
+mode - load a program with the `bazlang_program` tool once connected.
 
 ## Protocol versions: 2026-07-28, plus the legacy handshake for 2025-11-25 and 2025-06-18
 
@@ -38,7 +38,7 @@ also answers the legacy `initialize` handshake so that clients which have not ad
 can connect. See [ADR-0004](../decisions/0004-which-mcp-protocol-revisions-and-front-ends.md).
 
 - **Modern clients: no handshake, no protocol session.** Every request carries its own protocol
-  version in `_meta`; there is nothing to negotiate up front. State (the loaded programme,
+  version in `_meta`; there is nothing to negotiate up front. State (the loaded program,
   breakpoints, variables) lives in one `DebugEngine` instance for the lifetime of the server
   process. Since stdio is already one subprocess per client, this is equivalent to a protocol
   session without needing one. A dual-era client probes with `server/discover` first and stays
@@ -74,7 +74,7 @@ call it first if you want to confirm compatibility before anything else.
 <- {"jsonrpc":"2.0","id":1,"result":{"resultType":"complete","supportedVersions":["2026-07-28"],
    "capabilities":{"tools":{"listChanged":false}},
    "_meta":{"io.modelcontextprotocol/serverInfo":{"name":"bazlang-mcp","version":"1.0.0"}},
-   "instructions":"Debug BazLang programmes: load a programme, set breakpoints, step through
+   "instructions":"Debug BazLang programs: load a program, set breakpoints, step through
    execution, and inspect state via the bazlang_* tools.","ttlMs":3600000,"cacheScope":"public"}}
 ```
 
@@ -92,25 +92,25 @@ same information in a programmatic shape where one is useful.
 
 ### `bazlang_program`
 
-Manages the loaded programme: create a new empty programme, load one from a file or inline source,
-save the current programme to a file, add/replace/delete a single numbered line, or list the current
-programme text.
+Manages the loaded program: create a new empty program, load one from a file or inline source, save
+the current program to a file, add/replace/delete a single numbered line, or list the current
+program text.
 
 | `action`      | Arguments           | Effect                                                                                       |
 | ------------- | ------------------- | -------------------------------------------------------------------------------------------- |
-| `new`         | -                   | Clears the programme and all runtime state, and flushes queued input                         |
+| `new`         | -                   | Clears the program and all runtime state, and flushes queued input                           |
 | `load_file`   | `path`              | Loads a `.bas` file (bare names resolve against the example directory); flushes queued input |
-| `load_source` | `source`            | Replaces the whole programme with inline multi-line source; flushes queued input             |
-| `save_file`   | `path`              | Writes the current programme to `path`, one numbered line per file line                      |
+| `load_source` | `source`            | Replaces the whole program with inline multi-line source; flushes queued input               |
+| `save_file`   | `path`              | Writes the current program to `path`, one numbered line per file line                        |
 | `edit_line`   | `line`, `statement` | Adds/replaces line `line`; blank `statement` deletes it. Does **not** flush queued input     |
-| `list`        | -                   | Returns the current programme text in `content` and `structuredContent.listing`              |
+| `list`        | -                   | Returns the current program text in `content` and `structuredContent.listing`                |
 
-`load_source` loads a whole multi-line programme (one BASIC line per `\n`) in one call, rather than
+`load_source` loads a whole multi-line program (one BASIC line per `\n`) in one call, rather than
 requiring one `edit_line` call per line. See "Input queue" below for why `new`/`load_file`/
 `load_source` flush and `edit_line` doesn't. `save_file`'s `path` is **not** resolved against the
 example directory the way `load_file`'s bare names are (matching the plain `SAVE` statement) - pass
 a full or relative path, and it does not flush queued input, since it doesn't touch the loaded
-programme.
+program.
 
 `load_file`/`save_file`'s `path` is embedded into a synthesised `LOAD "..."`/`SAVE "..."` statement,
 with embedded `"` characters escaped (doubled, matching the language's own string-literal escape) so
@@ -121,39 +121,39 @@ platform (e.g. a bare `:` on Windows) is reported as a normal file-not-found err
 
 ```jsonc
 -> {"name":"bazlang_program","arguments":{"action":"load_source","source":"10 LET X=0\n20 PRINT X"}}
-<- {"resultType":"complete","content":[{"type":"text","text":"Loaded programme (2 lines)"}],"isError":false}
+<- {"resultType":"complete","content":[{"type":"text","text":"Loaded program (2 lines)"}],"isError":false}
 ```
 
 ### `bazlang_step`
 
-Drives programme execution. `run`/`goto`/`go`/`step_into`/`step_over` block until the programme next
+Drives program execution. `run`/`goto`/`go`/`step_into`/`step_over` block until the program next
 breaks, elapses, steps, hits its safety timeout, or stops, then return the pause reason - each MCP
 call is already one full request/response round trip, so there is no separate "wait for the next
 event" phase to model.
 
 | `action`    | Arguments                      | Effect                                                                                                                                 |
 | ----------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `run`       | `timeoutMs` (optional)         | Clears runtime state and runs from the first line. Error if no programme is loaded                                                     |
+| `run`       | `timeoutMs` (optional)         | Clears runtime state and runs from the first line. Error if no program is loaded                                                       |
 | `goto`      | `line`, `timeoutMs` (optional) | Runs from `line` without clearing state                                                                                                |
 | `go`        | `timeoutMs` (optional)         | Resumes from a breakpoint. Error if not currently paused                                                                               |
 | `step_into` | `timeoutMs` (optional)         | Executes exactly one statement, entering any `GOSUB` it calls. Error if not currently paused                                           |
 | `step_over` | `timeoutMs` (optional)         | Executes exactly one statement, running any `GOSUB` it calls to completion instead of pausing inside it. Error if not currently paused |
-| `stop`      | -                              | Terminates the running programme, without ending the server process                                                                    |
+| `stop`      | -                              | Terminates the running program, without ending the server process                                                                      |
 | `status`    | -                              | Reports the current pause state immediately, without executing anything                                                                |
 
 `bazlang_step`'s `stop` action just resets run state so a later `run`/`goto` can start again - the
 server stays up until stdin closes. `status` never blocks, unlike the other five actions - use it to
-check whether the programme is currently paused (and where) without triggering execution, e.g. after
-a few `bazlang_eval`/`bazlang_stack` calls while paused.
+check whether the program is currently paused (and where) without triggering execution, e.g. after a
+few `bazlang_eval`/`bazlang_stack` calls while paused.
 
-`step_into`/`step_over` require the programme to already be paused, exactly like `go` - to start
+`step_into`/`step_over` require the program to already be paused, exactly like `go` - to start
 stepping from the very first line, set a breakpoint there and `run` first. A breakpoint inside a
 call `step_over` is running to completion still interrupts it, so stepping over never accidentally
 skips past a breakpoint an agent placed inside that call.
 
 Every blocking action arms a wall-clock safety cap - default 30 seconds, overridable per call via
-`timeoutMs` - so a programme with an accidental infinite loop and no breakpoint of its own can't
-block the call (and, since the server processes one request at a time, the whole session) forever. A
+`timeoutMs` - so a program with an accidental infinite loop and no breakpoint of its own can't block
+the call (and, since the server processes one request at a time, the whole session) forever. A
 `bazlang_step(go)` (or `step_into`/`step_over`) after hitting the cap simply keeps going, arming a
 fresh deadline.
 
@@ -162,7 +162,7 @@ fresh deadline.
 cap fired), `stop` (with `code`, `message`, `line`, `stmt` - see `ReportCode` for the code table),
 or `stopped` (the `stop` action). `status`'s response instead carries `structuredContent.paused`
 (boolean) plus `line`/`stmt` for the current (or last) execution position, regardless of whether the
-programme is currently paused.
+program is currently paused.
 
 ```jsonc
 -> {"name":"bazlang_step","arguments":{"action":"run"}}
@@ -221,7 +221,7 @@ only an explicit `LET X=3` can mean "assign" without ambiguity.
 `exec` runs `statement` exactly as the interactive REPL would with any single immediate-mode input
 line - `GOSUB`, `PRINT`, `DIM`, `CLS`, `RESTORE`, `RANDOMIZE`, a bare numbered line, even `NEW`/
 `LOAD`/`DELETE`/`RENUM` - a strict superset of `eval`'s `LET`-only assignment handling. Prefer
-`bazlang_program`'s structured actions for programme management (`new`/`load_file`/`edit_line`/
+`bazlang_program`'s structured actions for program management (`new`/`load_file`/`edit_line`/
 etc.) - `exec` supports them too, but without the friendlier per-action argument shape or
 `load_file`/`save_file`'s path-escaping (see above); it's meant for one-off statements like `GOSUB`
 that have no dedicated tool at all. `EXIT` is accepted the same way but has no effect - it reports
@@ -230,8 +230,8 @@ that have no dedicated tool at all. `EXIT` is accepted the same way but has no e
 `vars` returns `structuredContent.numeric`/`.string` (scalar name -> value), `.numericArrays`/
 `.stringArrays` (array name -> dimensions - a string array's entry also carries `stringLength`, the
 fixed per-element length from its trailing `DIM` dimension), and `.functions` (`DEF FN` name ->
-parameter names), for exploring an unfamiliar or already-paused programme without knowing any names
-up front - `eval` requires naming one. Array entries are metadata only, not their full contents.
+parameter names), for exploring an unfamiliar or already-paused program without knowing any names up
+front - `eval` requires naming one. Array entries are metadata only, not their full contents.
 
 `array` returns a whole array's data in one call instead of requiring one `eval` call per element -
 `structuredContent.dimensions` plus a flattened `structuredContent.values` (row-major, last
@@ -278,7 +278,7 @@ means N spaces sharing the current colour.
 
 ### `bazlang_input`
 
-Queues keyboard/`INPUT` text for the programme to consume, or discards queued input.
+Queues keyboard/`INPUT` text for the program to consume, or discards queued input.
 
 | `action` | Arguments | Effect                                                  |
 | -------- | --------- | ------------------------------------------------------- |
@@ -286,7 +286,7 @@ Queues keyboard/`INPUT` text for the programme to consume, or discards queued in
 | `clear`  | -         | Discards all queued input without adding any            |
 
 `text` is a plain JSON string. `action=clear` is for cancelling a mis-queued value or resetting
-mid-session without reloading the programme - see "Input queue" below for the far more common case,
+mid-session without reloading the program - see "Input queue" below for the far more common case,
 which is handled automatically and needs no explicit call.
 
 ### `bazlang_stack`
@@ -313,25 +313,25 @@ is the loop variable's live value, `limit`/`step` are the `TO`/`STEP` bounds, an
 
 `bazlang_input(queue)` queues the same text for all three input primitives at once (`INKEY$` gets it
 byte-by-byte, `UINKEY$` codepoint-by-codepoint, `INPUT` as one line), because the queuer can't know
-in advance which one the programme will actually read. That's fine within one programme's lifetime,
-but `DebugEngine`'s queues live on one `MockScreen` for as long as the engine does - across many
-`bazlang_program` calls, not just one run - so **anything queued but never consumed by one programme
-is still sitting there, in all three queues, when the next programme loads.**
+in advance which one the program will actually read. That's fine within one program's lifetime, but
+`DebugEngine`'s queues live on one `MockScreen` for as long as the engine does - across many
+`bazlang_program` calls, not just one run - so **anything queued but never consumed by one program
+is still sitting there, in all three queues, when the next program loads.**
 
-This was found the hard way: a session that queued single-key guesses for a hangman-style programme
-(which only ever calls `INKEY$`) then loaded a real-time programme reading `UINKEY$` found its very
+This was found the hard way: a session that queued single-key guesses for a hangman-style program
+(which only ever calls `INKEY$`) then loaded a real-time program reading `UINKEY$` found its very
 first keypress was actually a stale hangman guess, several calls deep into the queue. A later
-session hit the same thing from the other side - a programme's first `INPUT` call consumed a stale
-value queued many calls earlier by a completely different programme, and (correctly) reported a
-parse error for it.
+session hit the same thing from the other side - a program's first `INPUT` call consumed a stale
+value queued many calls earlier by a completely different program, and (correctly) reported a parse
+error for it.
 
 `bazlang_program`'s `new`, `load_file`, and `load_source` actions now flush all three queues
-automatically whenever they replace the whole programme, so input queued for a programme you've
-moved on from can never leak into the next one. `edit_line` deliberately does **not** flush -
-editing one line of the _current_ programme is a much smaller change than replacing it, and a
-workflow that's iterating on one programme in a loop plausibly wants queued input to survive a line
-tweak. Use `bazlang_input(clear)` directly if you need to flush without a reload (e.g. you queued
-the wrong key and want to cancel it before the programme consumes it).
+automatically whenever they replace the whole program, so input queued for a program you've moved on
+from can never leak into the next one. `edit_line` deliberately does **not** flush - editing one
+line of the _current_ program is a much smaller change than replacing it, and a workflow that's
+iterating on one program in a loop plausibly wants queued input to survive a line tweak. Use
+`bazlang_input(clear)` directly if you need to flush without a reload (e.g. you queued the wrong key
+and want to cancel it before the program consumes it).
 
 ## Error codes
 
@@ -356,10 +356,10 @@ errors and tool execution errors.
 - **No true cancellation.** `notifications/cancelled` is accepted but has no effect - a `tools/call`
   always runs to completion; there is no cancel-while-running mechanism. `bazlang_step`'s
   `timeoutMs` safety cap (see above) is a mitigation, not a substitute: it guarantees a runaway
-  programme with no breakpoint of its own can't block forever, but doesn't let an agent interrupt a
+  program with no breakpoint of its own can't block forever, but doesn't let an agent interrupt a
   call early on demand.
 - **Unrestricted file access.** `bazlang_program(load_file/save_file)`, and `LOAD`/`SAVE` run
-  through `bazlang_eval(exec)` or a running programme, read and write any path the server process's
+  through `bazlang_eval(exec)` or a running program, read and write any path the server process's
   user can reach, relative to the server's working directory. There is no sandbox or allow-list: the
   server trusts its client as much as the user who launched it does.
 - **No `listChanged`.** The tool set is static, so `tools/list`'s long `ttlMs` is safe to cache.

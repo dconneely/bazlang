@@ -457,7 +457,7 @@ public final class AstLowering {
    * @param lineNumber the source line, for error reporting only.
    * @param ids assigns/reuses variable ids for the AST nodes constructed - see {@link
    *     ProgramLine#getFlattenedStatements} for why the same allocator must be used across every
-   *     line of one programme.
+   *     line of one program.
    * @return the flattened statement list.
    */
   public static List<Stmt> lowerStatements(

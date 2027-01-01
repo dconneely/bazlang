@@ -60,7 +60,7 @@ class DebugEngineTest {
   }
 
   @Test
-  void runWithoutAProgrammeThrows() {
+  void runWithoutAProgramThrows() {
     assertThrows(DebugEngineException.class, engine::run);
   }
 
@@ -97,7 +97,7 @@ class DebugEngineTest {
   }
 
   @Test
-  void runEndsNormallyWhenProgrammeCompletes() {
+  void runEndsNormallyWhenProgramCompletes() {
     engine.loadSource("10 LET X = 1\n20 STOP");
     DebugEngine.PauseResult result = engine.run();
     assertTrue(result instanceof DebugEngine.PauseResult.Stopped);
@@ -130,8 +130,8 @@ class DebugEngineTest {
     // Regression test (see class Javadoc): BreakpointEngine's ELAPSE clock started ticking at
     // construction time; run()/gotoLine() must reset it, or a DebugEngine that has been alive for a
     // while sees an already-"overdue" breakpoint fire on the very first statement of the next run,
-    // before the programme has done anything. Simulate "alive for a while" with a sleep before the
-    // programme is even loaded, past the breakpoint's own threshold. The threshold is deliberately
+    // before the program has done anything. Simulate "alive for a while" with a sleep before the
+    // program is even loaded, past the breakpoint's own threshold. The threshold is deliberately
     // generous: with the clock correctly reset, the first statements (class loading, JIT warm-up)
     // must finish inside it, and a slow CI runner once took longer than a 50ms threshold.
     Thread.sleep(600);
@@ -166,9 +166,9 @@ class DebugEngineTest {
 
   @Test
   void newFlushesQueuedInput() {
-    // Found via live use: switching programmes on one long-lived engine left stale queued input
+    // Found via live use: switching programs on one long-lived engine left stale queued input
     // (queued for a program using one input primitive) to be silently consumed by the next
-    // programme if it happened to use a different one - see docs/spec/mcp.md "Input queue".
+    // program if it happened to use a different one - see docs/spec/mcp.md "Input queue".
     engine.screen().queueInkey(BStr.fromJavaString("x"));
     engine.screen().queueUinkey(BStr.fromJavaString("x"));
     engine.screen().queueInput("x");
@@ -194,7 +194,7 @@ class DebugEngineTest {
 
   @Test
   void limitPausesARunawayLoopWithNoBreakpoint() {
-    // Safety net: no breakpoint of the programme's own would ever fire here, so without the
+    // Safety net: no breakpoint of the program's own would ever fire here, so without the
     // timeout this call would block forever - and, for the MCP server, hang the whole session
     // (see docs/spec/mcp.md "Known limitations": there is no cancel-while-running mechanism).
     engine.loadSource("10 GO TO 10");
@@ -312,7 +312,7 @@ class DebugEngineTest {
   @Test
   void editingALineDoesNotFlushQueuedInput() {
     // Deliberately scoped: a plain numbered-line edit is a much smaller mutation than replacing
-    // the whole programme, and a workflow actively editing-and-testing one programme in a loop
+    // the whole program, and a workflow actively editing-and-testing one program in a loop
     // plausibly wants its queued input to survive a line tweak.
     engine.applyReplCommand("10 LET X = 1");
     engine.screen().queueInkey(BStr.fromJavaString("x"));

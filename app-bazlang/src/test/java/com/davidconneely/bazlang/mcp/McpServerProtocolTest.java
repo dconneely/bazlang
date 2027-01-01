@@ -273,7 +273,7 @@ class McpServerProtocolTest {
   }
 
   @Test
-  void runWithNoProgrammeLoadedIsAToolExecutionError() throws Exception {
+  void runWithNoProgramLoadedIsAToolExecutionError() throws Exception {
     List<JsonValue.JsonObject> responses =
         runSession(toolCall(1, "bazlang_step", JsonValue.objectOf("action", "run")));
     assertEquals(1, responses.size());
@@ -286,7 +286,7 @@ class McpServerProtocolTest {
     // Regression test: BreakpointEngine's ELAPSE clock starts ticking at construction (server
     // startup). run()/gotoLine() must reset it, or a long-lived server's first `run` sees a
     // breakpoint that is already "overdue" and fires on the very first statement, before the
-    // programme has done anything. Simulate "long-lived" with a startup delay well past the
+    // program has done anything. Simulate "long-lived" with a startup delay well past the
     // breakpoint's own threshold, then prove real work happened before the pause.
     String source = "10 LET N = 0\n20 LET N = N + 1\n30 GO TO 20";
     JsonValue.JsonObject elapseCondition =
@@ -319,7 +319,7 @@ class McpServerProtocolTest {
   void breakpointsDoNotInterceptReplCommands() throws Exception {
     // Regression test: Interpreter.executeImmediate (used by LOAD, NEW, a numbered-line edit, and
     // an assignment via applyReplCommand/executeAssignment) dispatches through the same
-    // ExecutionListener as real programme execution, using line 0 as a sentinel. An unconditional
+    // ExecutionListener as real program execution, using line 0 as a sentinel. An unconditional
     // breakpoint (condition type NONE, matched via checkFired's "true" case) used to fire on that
     // dispatch too, setting running=false *before* Interpreter.resume() reached
     // executor.execute(stmt) - silently cancelling the REPL command while InterpreterReplHandler
@@ -345,12 +345,12 @@ class McpServerProtocolTest {
   }
 
   @Test
-  void loadingANewProgrammeFlushesQueuedInput() throws Exception {
-    // Found via live use: on one long-lived engine, input queued while one programme was loaded
-    // (or left over from a previous one) could be silently consumed by the next programme loaded,
-    // if that programme happened to read a different input primitive than the one the queued text
+  void loadingANewProgramFlushesQueuedInput() throws Exception {
+    // Found via live use: on one long-lived engine, input queued while one program was loaded
+    // (or left over from a previous one) could be silently consumed by the next program loaded,
+    // if that program happened to read a different input primitive than the one the queued text
     // was originally meant for - see docs/spec/mcp.md "Input queue". bazlang_program's
-    // new/load_file/load_source actions now flush all queued input before the new programme runs.
+    // new/load_file/load_source actions now flush all queued input before the new program runs.
     List<JsonValue.JsonObject> responses =
         runSession(
             toolCall(1, "bazlang_input", JsonValue.objectOf("action", "queue", "text", "Z")),
@@ -639,7 +639,7 @@ class McpServerProtocolTest {
     // The whole malicious string is treated as one (nonexistent) filename, so this fails with a
     // file-not-found error rather than succeeding and silently having run NEW.
     assertTrue(result(responses.get(1)).getBoolean("isError", false));
-    // If NEW had actually executed, the programme would be empty here instead.
+    // If NEW had actually executed, the program would be empty here instead.
     assertEquals(
         "10 LET X = 1",
         result(responses.get(2)).getObject("structuredContent").getString("listing"));
@@ -720,7 +720,7 @@ class McpServerProtocolTest {
 
   @Test
   void bazlangStepRunPausesWithLimitReasonForARunawayLoop() throws Exception {
-    // Regression/feature test: a programme with no breakpoint of its own must not be able to hang
+    // Regression/feature test: a program with no breakpoint of its own must not be able to hang
     // the call (and, for a real server, the whole single-threaded session) forever.
     List<JsonValue.JsonObject> responses =
         runSession(
@@ -768,7 +768,7 @@ class McpServerProtocolTest {
     assertEquals(20, whilePaused.getInt("line", -1));
     assertEquals(1, whilePaused.getInt("stmt", -1));
 
-    // After go() runs the programme to completion (STOP): not paused any more.
+    // After go() runs the program to completion (STOP): not paused any more.
     JsonValue.JsonObject afterStop = result(responses.get(6)).getObject("structuredContent");
     assertFalse(afterStop.getBoolean("paused", true));
   }

@@ -44,7 +44,7 @@ java --enable-native-access=ALL-UNNAMED -jar app-bazlang/build/libs/bazlang-1.0.
 
 ## Running the MCP server
 
-To let an MCP client (e.g. Claude Code) debug a programme via the `bazlang_*` tools:
+To let an MCP client (e.g. Claude Code) debug a program via the `bazlang_*` tools:
 
 ```bash
 ./gradlew :app-bazlang:build

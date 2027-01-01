@@ -73,7 +73,7 @@ final class McpTools {
         props(
             "action",
             enumProp(
-                "What to do to the programme.",
+                "What to do to the program.",
                 "new",
                 "load_file",
                 "load_source",
@@ -96,9 +96,9 @@ final class McpTools {
             stringProp("Statement text for action=edit_line; omit or empty to delete the line."));
     return tool(
         "bazlang_program",
-        "Manage the loaded BazLang programme: create a new empty programme, load one from a file "
-            + "or inline source, save the current programme to a file, add/replace/delete a "
-            + "single numbered line, or list the current programme text.",
+        "Manage the loaded BazLang program: create a new empty program, load one from a file "
+            + "or inline source, save the current program to a file, add/replace/delete a "
+            + "single numbered line, or list the current program text.",
         schema(properties, "action"));
   }
 
@@ -111,7 +111,7 @@ final class McpTools {
                     + "clearing state. go: resume from a breakpoint. step_into: execute exactly "
                     + "one statement, entering any GOSUB it calls. step_over: execute exactly "
                     + "one statement, running any GOSUB it calls to completion instead of "
-                    + "pausing inside it. stop: terminate the running programme. status: report "
+                    + "pausing inside it. stop: terminate the running program. status: report "
                     + "the current pause state without executing anything.",
                 "run",
                 "goto",
@@ -125,15 +125,15 @@ final class McpTools {
             "timeoutMs",
             intProp(
                 "Safety cap in milliseconds for run/goto/go/step_into/step_over: pauses with "
-                    + "reason=limit if no other pause reason fires first, so a programme with an "
+                    + "reason=limit if no other pause reason fires first, so a program with an "
                     + "accidental infinite loop and no breakpoint of its own can't block the "
                     + "call forever. Default 30000; not used by stop/status."));
     return tool(
         "bazlang_step",
-        "Drive programme execution. run/goto/go/step_into/step_over block until the programme "
+        "Drive program execution. run/goto/go/step_into/step_over block until the program "
             + "next breaks, elapses, steps, hits its safety timeout, or stops, then return the "
             + "pause reason; status returns the current pause state immediately without "
-            + "executing anything. step_into/step_over require the programme to already be "
+            + "executing anything. step_into/step_over require the program to already be "
             + "paused (like go).",
         schema(properties, "action"));
   }
@@ -203,7 +203,7 @@ final class McpTools {
                     + "exec: execute any single immediate-mode statement ('statement'), not "
                     + "just LET - e.g. GOSUB, PRINT, DIM, CLS, RESTORE. vars: list every "
                     + "currently-defined variable, array, and DEF FN - useful for exploring an "
-                    + "unfamiliar or already-paused programme without knowing names up front. "
+                    + "unfamiliar or already-paused program without knowing names up front. "
                     + "array: return the full contents of array 'name'.",
                 "eval",
                 "exec",
@@ -218,7 +218,7 @@ final class McpTools {
             stringProp(
                 "Any single immediate-mode BASIC statement or REPL command line - the same "
                     + "input the interactive REPL accepts. Required for action=exec; ignored "
-                    + "otherwise. Prefer bazlang_program's structured actions for programme "
+                    + "otherwise. Prefer bazlang_program's structured actions for program "
                     + "management (NEW/LOAD/edit_line/etc.) - exec supports them too, but "
                     + "without the friendlier per-action argument shape."),
             "name",
@@ -229,7 +229,7 @@ final class McpTools {
         "bazlang_eval",
         "Evaluate an expression, execute a statement, list every currently-defined "
             + "variable/array/function, or read a whole array's contents, in the live "
-            + "programme context. action=vars reports array names and dimensions only, not "
+            + "program context. action=vars reports array names and dimensions only, not "
             + "their full contents - use action=array (or read a known element directly, e.g. "
             + "expression=\"A(3)\") for that.",
         schema(properties));
@@ -276,9 +276,9 @@ final class McpTools {
             stringProp("Text to queue (action=queue)."));
     return tool(
         "bazlang_input",
-        "Queue keyboard/INPUT text for the programme to consume, or discard queued input. "
+        "Queue keyboard/INPUT text for the program to consume, or discard queued input. "
             + "bazlang_program(new/load_file/load_source) already discards queued input "
-            + "automatically when it replaces the programme - see docs/spec/mcp.md's \"Input "
+            + "automatically when it replaces the program - see docs/spec/mcp.md's \"Input "
             + "queue\" section - so action=clear is for cancelling a mis-queued value or "
             + "resetting mid-session without reloading.",
         schema(properties, "action"));

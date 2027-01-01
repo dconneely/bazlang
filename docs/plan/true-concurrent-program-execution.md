@@ -31,11 +31,11 @@ need revisiting here.
   (matching the `ReentrantLock` convention `Program.IdTable`/`JavaSoundSpeaker`/`PlaySequencer`
   already use).
 - **Whether concurrent execution is even the right target shape.** The motivating use case so far (a
-  debugger managing several isolated programme instances) is arguably better served by strictly
+  debugger managing several isolated program instances) is arguably better served by strictly
   sequential reuse - never two `EvalState`s executing the same `Program` at the literal same
   instant - which needs none of the above. Revisit only once a concrete need for actual concurrency
   (not just reuse) appears.
-- **`EvalState`'s own mutable execution state** (`forLoops`, the GOSUB return stack, the programme
+- **`EvalState`'s own mutable execution state** (`forLoops`, the GOSUB return stack, the program
   counter, the `DATA` pointer) is already per-session, so unaffected by sharing a `Program` - noted
   here only so a future reader doesn't have to re-derive that it's already fine.
 

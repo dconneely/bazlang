@@ -18,13 +18,13 @@ starting shape.
 Found 2026-09-28. Paused at a breakpoint, any `exec` - `LET x = 100`, `PRINT 5`, `CLS` alike - moves
 the reported pause position to the immediate-mode sentinel `0:1` (`bazlang_step(status)` then says
 `PAUSED AT 0:1`), so the next `go` fails with `N Statement lost, 0:1` instead of resuming the
-programme; `eval` with `LET x = 100` at the same point resumes correctly. `callEvalExec` goes
-through `DebugEngine.applyReplCommand` -> `InterpreterReplHandler.handleReplInput`, which runs the
-statement as line 0 and overwrites the execution position that `go` resumes from, whereas
-`executeAssignment` executes the `LET` directly. `docs/spec/mcp.md` pitches `exec` for exactly this
-mid-session use (`GOSUB 1000` is its worked example), and nothing in `docs/quirks.md` claims this is
-deliberate. Fix by saving and restoring the resume point around `exec` while paused, and pin it with
-an `McpServerProtocolTest` case for `exec` followed by `go`.
+program; `eval` with `LET x = 100` at the same point resumes correctly. `callEvalExec` goes through
+`DebugEngine.applyReplCommand` -> `InterpreterReplHandler.handleReplInput`, which runs the statement
+as line 0 and overwrites the execution position that `go` resumes from, whereas `executeAssignment`
+executes the `LET` directly. `docs/spec/mcp.md` pitches `exec` for exactly this mid-session use
+(`GOSUB 1000` is its worked example), and nothing in `docs/quirks.md` claims this is deliberate. Fix
+by saving and restoring the resume point around `exec` while paused, and pin it with an
+`McpServerProtocolTest` case for `exec` followed by `go`.
 
 ## MCP server dies when its jar is rebuilt underneath it
 
@@ -128,29 +128,28 @@ effort on it.
 
 **Type:** debt - **Importance:** medium - **Effort:** medium
 
-No automated coverage exists for a scripted, multi-turn playthrough of an input-driven programme
-that runs a small game loop over time (see `docs/testing.md` "What is deliberately not covered") -
-the shape of thing `lander.bas` or `monster.bas` do. Tests should not run those example files
-directly, though - the example programmes need to stay free to change (including fixing
-`monster.bas`'s known rendering bug) without a test fixture holding them in place. Instead, write
-small purpose-built BazLang fixtures inline in the test class, in the same style
-`ExampleProgramTest` already uses for non-interactive examples, driving `MockScreen`'s scripted
-`inputs`/`inkey`/`uinkey` queues over several turns. Assert on specific resulting state (a score
-variable, a win/lose flag, a cell at a known position) rather than a whole-screen snapshot, matching
-the exact-assertion style every other program-level test already uses rather than introducing
-snapshot or tolerance-based testing. Downgraded from high 2026-09-07: other work currently takes
-priority, not a flaw in the item itself.
+No automated coverage exists for a scripted, multi-turn playthrough of an input-driven program that
+runs a small game loop over time (see `docs/testing.md` "What is deliberately not covered") - the
+shape of thing `lander.bas` or `monster.bas` do. Tests should not run those example files directly,
+though - the example programs need to stay free to change (including fixing `monster.bas`'s known
+rendering bug) without a test fixture holding them in place. Instead, write small purpose-built
+BazLang fixtures inline in the test class, in the same style `ExampleProgramTest` already uses for
+non-interactive examples, driving `MockScreen`'s scripted `inputs`/`inkey`/`uinkey` queues over
+several turns. Assert on specific resulting state (a score variable, a win/lose flag, a cell at a
+known position) rather than a whole-screen snapshot, matching the exact-assertion style every other
+program-level test already uses rather than introducing snapshot or tolerance-based testing.
+Downgraded from high 2026-09-07: other work currently takes priority, not a flaw in the item itself.
 
 ## MCP: true `tools/call` cancellation
 
 **Type:** feature - **Importance:** medium - **Effort:** high
 
-`bazlang_step(run/goto/go/step_into/step_over)` blocks the calling thread until the programme next
+`bazlang_step(run/goto/go/step_into/step_over)` blocks the calling thread until the program next
 pauses; `notifications/cancelled` is accepted but has no effect (see `docs/spec/mcp.md` "Known
-limitations"). The `timeoutMs` safety cap already guarantees a programme with no breakpoint of its
-own can't block a call forever, but an agent still can't interrupt one early on demand. A full fix
-would run `Interpreter.resume()` on a worker thread so a cancellation notification arriving on stdin
-could interrupt it mid-run - reintroducing the shared-state concurrency
+limitations"). The `timeoutMs` safety cap already guarantees a program with no breakpoint of its own
+can't block a call forever, but an agent still can't interrupt one early on demand. A full fix would
+run `Interpreter.resume()` on a worker thread so a cancellation notification arriving on stdin could
+interrupt it mid-run - reintroducing the shared-state concurrency
 [ADR-0001](decisions/0001-synchronous-debugger.md) deliberately avoided. Only worth doing if the
 safety cap turns out to be insufficient in practice.
 

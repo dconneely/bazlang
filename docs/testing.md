@@ -7,7 +7,7 @@ The test strategy, and - the part that only lives here - what is deliberately **
 Three layers, all JUnit 5:
 
 - **Program-level tests** (`app-bazlang/src/test/java/.../program/*ProgramTest.java`, extending
-  `BaseProgramTest`) - run a whole BazLang programme against a `MockScreen` and assert on the
+  `BaseProgramTest`) - run a whole BazLang program against a `MockScreen` and assert on the
   resulting screen state, variables, or report. This is the main coverage for language semantics:
   broadly one test class per statement or feature (`ForNextProgramTest`, `DataReadProgramTest`,
   `PlayProgramTest`, `BeepProgramTest`, `RenumProgramTest`, and so on). `ExampleProgramTest` /

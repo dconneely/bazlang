@@ -213,18 +213,18 @@ Why this is synchronous rather than a command-thread design is recorded in
 [ADR-0001](../decisions/0001-synchronous-debugger.md); this section covers the mechanics.
 
 **Synchronous blocking execution, no reentrant command loop.** `DebugEngine.run`/`gotoLine`/`go`/
-`stepInto`/`stepOver` each drive `Interpreter.resume()` on the caller's own thread until the
-programme next breaks, elapses, steps, hits its wall-clock safety timeout, or stops, then return -
-there is no blocking wait for a "next command" inside the engine itself. A breakpoint pauses
-execution by having `Interpreter.setExecutionListener`'s callback set `EvalState.setRunning(false)`
-before the triggering statement executes, which unwinds `Interpreter.resume()` straight back to the
-caller; a later `go()` call resumes at the exact same location, guarded so the same breakpoint does
-not immediately re-fire. `stepInto`/`stepOver` reuse that same resume guard to let the current
-statement execute, then either pause unconditionally on the next one (`stepInto`) or let a deeper
-`GOSUB` call run free - while still honouring a breakpoint inside it - until the return-stack depth
-is back at or below where stepping started (`stepOver`; see `EvalState.returnStackDepth()`). Every
-run-control call also arms a per-call wall-clock safety timeout (default 30s, overridable), pausing
-with a `Limit` reason if nothing else fires first - a mitigation for the lack of true `tools/call`
+`stepInto`/`stepOver` each drive `Interpreter.resume()` on the caller's own thread until the program
+next breaks, elapses, steps, hits its wall-clock safety timeout, or stops, then return - there is no
+blocking wait for a "next command" inside the engine itself. A breakpoint pauses execution by having
+`Interpreter.setExecutionListener`'s callback set `EvalState.setRunning(false)` before the
+triggering statement executes, which unwinds `Interpreter.resume()` straight back to the caller; a
+later `go()` call resumes at the exact same location, guarded so the same breakpoint does not
+immediately re-fire. `stepInto`/`stepOver` reuse that same resume guard to let the current statement
+execute, then either pause unconditionally on the next one (`stepInto`) or let a deeper `GOSUB` call
+run free - while still honouring a breakpoint inside it - until the return-stack depth is back at or
+below where stepping started (`stepOver`; see `EvalState.returnStackDepth()`). Every run-control
+call also arms a per-call wall-clock safety timeout (default 30s, overridable), pausing with a
+`Limit` reason if nothing else fires first - a mitigation for the lack of true `tools/call`
 cancellation (see `docs/spec/mcp.md` "Known limitations"), not a substitute for it.
 
 ### Class coupling notes

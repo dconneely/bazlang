@@ -27,7 +27,7 @@ import java.util.List;
  * is a thin adapter over one shared {@code DebugEngine} instance.
  *
  * <p>Run control ({@link #run}, {@link #gotoLine}, {@link #go}, {@link #stepInto}, {@link
- * #stepOver}) is synchronous: each call drives execution until the programme next breaks, elapses,
+ * #stepOver}) is synchronous: each call drives execution until the program next breaks, elapses,
  * steps, hits its safety timeout, or stops, then returns - there is no blocking wait for a "next
  * command" inside the engine itself. A breakpoint pauses execution by having the {@link
  * Interpreter.ExecutionListener} set {@link EvalState#setRunning} to {@code false} before the
@@ -35,7 +35,7 @@ import java.util.List;
  * caller; a later {@link #go()} call resumes at the exact same location, guarded so the same
  * breakpoint does not immediately re-fire. Every run-control call also arms a wall-clock deadline
  * (default {@link #DEFAULT_STEP_TIMEOUT_MS}, overridable per call) as a safety net against a
- * runaway programme with no breakpoint of its own - there is no cancel-while-running mechanism (see
+ * runaway program with no breakpoint of its own - there is no cancel-while-running mechanism (see
  * docs/spec/mcp.md "Known limitations"), so an unconditionally blocking call would otherwise hang
  * the caller (and, for the MCP server, the whole single-threaded session) forever.
  */
@@ -43,13 +43,13 @@ public final class DebugEngine {
 
   /**
    * Default wall-clock safety cap for {@link #run}/{@link #gotoLine}/{@link #go}/{@link
-   * #stepInto}/{@link #stepOver} when the caller doesn't specify one: guards against a programme
-   * with an accidental infinite loop and no breakpoint of its own hanging the call forever.
+   * #stepInto}/{@link #stepOver} when the caller doesn't specify one: guards against a program with
+   * an accidental infinite loop and no breakpoint of its own hanging the call forever.
    */
   public static final long DEFAULT_STEP_TIMEOUT_MS = 30_000;
 
   /**
-   * Resolves a bare programme name or file path to an actual {@link Path}.
+   * Resolves a bare program name or file path to an actual {@link Path}.
    *
    * <p>Tries the argument verbatim, then with {@code .bas} appended, then under the canonical
    * example directory. Returns {@code null} when no existing file is found, or when {@code
@@ -113,7 +113,7 @@ public final class DebugEngine {
     record Limit(int line, int stmt) implements PauseResult {}
 
     /**
-     * The programme ended: normally, via a {@code STOP} statement, or with a runtime error.
+     * The program ended: normally, via a {@code STOP} statement, or with a runtime error.
      *
      * @param report the reason execution stopped; {@link ReportCode#OK} for a normal end or {@code
      *     STOP}, a real error code otherwise.
@@ -206,7 +206,7 @@ public final class DebugEngine {
     if (line == 0) {
       // Line 0 is the Interpreter.executeImmediate sentinel used for REPL/immediate-mode
       // commands (LOAD, NEW, a numbered-line edit, an assignment via applyReplCommand /
-      // executeAssignment) - never a real programme line. Breakpoints must not intercept these:
+      // executeAssignment) - never a real program line. Breakpoints must not intercept these:
       // an unconditional persistent breakpoint (an ELAPSE one especially, since real wall-clock
       // time keeps advancing between calls) would otherwise fire here, set running=false *before*
       // Interpreter.resume() reaches executor.execute(stmt), and silently cancel the command -
@@ -235,7 +235,7 @@ public final class DebugEngine {
       return;
     }
     if (System.currentTimeMillis() >= stepDeadlineMs) {
-      // Safety net: no breakpoint of the programme's own fired within the deadline. Without this, a
+      // Safety net: no breakpoint of the program's own fired within the deadline. Without this, a
       // runaway loop would block the calling tools/call - and, since the MCP server processes one
       // request at a time with no cancel-while-running mechanism, the whole session - forever.
       firedPauseReason = "LIMIT";
@@ -310,11 +310,11 @@ public final class DebugEngine {
       throw new DebugEngineException(mockScreen.getStatus());
     }
     if (replacesWholeProgram(cmd)) {
-      // NEW and LOAD replace the whole programme; a plain numbered-line edit does not. Flushing
+      // NEW and LOAD replace the whole program; a plain numbered-line edit does not. Flushing
       // here - rather than requiring every caller to remember to - is what actually prevents input
-      // queued for one programme from being silently consumed by a different one that happens to
+      // queued for one program from being silently consumed by a different one that happens to
       // read a different input primitive - INKEY$, UINKEY$, and INPUT all share one MockScreen for
-      // the lifetime of this engine, which can span many programme loads. See docs/spec/mcp.md's
+      // the lifetime of this engine, which can span many program loads. See docs/spec/mcp.md's
       // "Input queue" section for the incident that motivated this - two different games' stale
       // queued input each broke a later one.
       mockScreen.clearInputQueues();
@@ -323,8 +323,8 @@ public final class DebugEngine {
 
   /**
    * True for {@code NEW} and {@code LOAD "..."} - the two REPL commands that replace the whole
-   * programme, as opposed to editing a single line of the current one (or {@code MERGE}, which
-   * overlays lines onto the existing programme rather than replacing it).
+   * program, as opposed to editing a single line of the current one (or {@code MERGE}, which
+   * overlays lines onto the existing program rather than replacing it).
    */
   private static boolean replacesWholeProgram(String cmd) {
     String upper = cmd.trim().toUpperCase();
@@ -335,10 +335,9 @@ public final class DebugEngine {
   }
 
   /**
-   * Replaces the whole programme with {@code source} (one BASIC line per {@code \n}-separated
-   * entry).
+   * Replaces the whole program with {@code source} (one BASIC line per {@code \n}-separated entry).
    *
-   * @param source the programme source, one line per {@code \n}-separated entry.
+   * @param source the program source, one line per {@code \n}-separated entry.
    */
   public void loadSource(String source) {
     applyReplCommand("NEW");
@@ -350,9 +349,9 @@ public final class DebugEngine {
   }
 
   /**
-   * Returns the current programme as {@code "<n> <stmt>"} lines joined with {@code \n}.
+   * Returns the current program as {@code "<n> <stmt>"} lines joined with {@code \n}.
    *
-   * @return the programme listing.
+   * @return the program listing.
    */
   public String listProgram() {
     var sb = new StringBuilder();
@@ -373,7 +372,7 @@ public final class DebugEngine {
   // ---- run control ----
 
   /**
-   * Clears runtime state and runs the programme from its first line, with the default timeout.
+   * Clears runtime state and runs the program from its first line, with the default timeout.
    *
    * @return where execution stopped.
    */
@@ -382,7 +381,7 @@ public final class DebugEngine {
   }
 
   /**
-   * Clears runtime state and runs the programme from its first line. Pauses with {@link
+   * Clears runtime state and runs the program from its first line. Pauses with {@link
    * PauseResult.Limit} if no other pause reason fires within {@code timeoutMs} (non-positive means
    * "use the default", not "disable" - see {@link #DEFAULT_STEP_TIMEOUT_MS}).
    *
@@ -392,7 +391,7 @@ public final class DebugEngine {
   public PauseResult run(long timeoutMs) {
     state.clear();
     if (state.program().isEmpty()) {
-      throw new DebugEngineException("no programme loaded");
+      throw new DebugEngineException("no program loaded");
     }
     disarmStep();
     breaks.resetTimer();
@@ -502,7 +501,7 @@ public final class DebugEngine {
     return driveUntilPause(resumeGuardLine, resumeGuardStmt);
   }
 
-  /** Terminates the currently running/paused programme immediately. */
+  /** Terminates the currently running/paused program immediately. */
   public void stop() {
     paused = false;
     state.setRunning(false);
@@ -559,7 +558,7 @@ public final class DebugEngine {
   // ---- expression evaluation ----
 
   /**
-   * Evaluates a single BazLang expression in the live programme context.
+   * Evaluates a single BazLang expression in the live program context.
    *
    * @param expr the expression source to parse and evaluate.
    * @return the numeric or string result.
@@ -581,7 +580,7 @@ public final class DebugEngine {
   }
 
   /**
-   * Executes a single {@code LET}-equivalent assignment to mutate programme state.
+   * Executes a single {@code LET}-equivalent assignment to mutate program state.
    *
    * @param assignment the assignment source, e.g. {@code x = 1}.
    */

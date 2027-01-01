@@ -208,13 +208,13 @@ public class EvalState implements VarIdAllocator {
   }
 
   /**
-   * Creates a state over an existing {@link Program}, letting a compiled programme - its lines,
-   * their lowered/cached {@code Stmt} lists, and the variable ids baked into them - be reused by a
-   * later session without re-lowering. Sessions sharing a {@code Program} this way must still take
-   * turns (see {@code Program}'s class Javadoc); this state's own variable values start empty
-   * regardless of what any earlier session using the same {@code Program} had set.
+   * Creates a state over an existing {@link Program}, letting a compiled program - its lines, their
+   * lowered/cached {@code Stmt} lists, and the variable ids baked into them - be reused by a later
+   * session without re-lowering. Sessions sharing a {@code Program} this way must still take turns
+   * (see {@code Program}'s class Javadoc); this state's own variable values start empty regardless
+   * of what any earlier session using the same {@code Program} had set.
    *
-   * @param program the programme to run against.
+   * @param program the program to run against.
    */
   public EvalState(Program program) {
     this(program, Random::new);
@@ -227,7 +227,7 @@ public class EvalState implements VarIdAllocator {
    * to set: each reseed builds a fresh generator from the new seed. Deliberately not the Sinclair
    * ROM's generator by default - see {@code docs/quirks.md}.
    *
-   * @param program the programme to run against.
+   * @param program the program to run against.
    * @param randomFactory builds a generator from a seed; e.g. {@code Random::new}.
    */
   public EvalState(Program program, LongFunction<? extends RandomGenerator> randomFactory) {
