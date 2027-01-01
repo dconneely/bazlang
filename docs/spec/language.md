@@ -240,7 +240,7 @@ current pixel state (which is slightly confusing, but consistent with the Sincla
 ### Program management
 
 - **`LIST [n [TO [m]]]`**: Show program code. `LIST` shows all; `LIST n` shows from line `n` to end;
-  `LIST TO m` shows from start to line `m`; `LIST n TO m` shows lines `n` through `m`.
+  `LIST TO m` shows from start to line `m`; `LIST n TO m` shows lines `n` to `m`.
 
 ### Environment
 
@@ -502,10 +502,10 @@ part of a program.
   DELETE TO
   ```
 
-  `DELETE n` deletes only line `n`; `DELETE n TO m` deletes lines `n` through `m`; `DELETE TO m`
-  deletes from start to `m`; `DELETE n TO` deletes from `n` to end; `DELETE TO` deletes all lines.
-  Requires at least one line number or the `TO` keyword. Typing just a line number (e.g., `100`) at
-  the REPL also deletes that line.
+  `DELETE n` deletes only line `n`; `DELETE n TO m` deletes lines `n` to `m`; `DELETE TO m` deletes
+  from start to `m`; `DELETE n TO` deletes from `n` to end; `DELETE TO` deletes all lines. Requires
+  at least one line number or the `TO` keyword. Typing just a line number (e.g., `100`) at the REPL
+  also deletes that line.
 
 - **`EDIT [line]`**: Edit an existing line.
 

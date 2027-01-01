@@ -338,7 +338,7 @@ public abstract class AbstractCellBufferedScreen
         return (bitG << 2) | (bitR << 1) | bitB;
       }
       if (idx >= 232 && idx <= 255) {
-        // Grayscale ramp: indices 232-243 are dark (-> black), 244-255 are light (-> white)
+        // Greyscale ramp: indices 232-243 are dark (-> black), 244-255 are light (-> white)
         return idx < 244 ? 0 : 7;
       }
     }
