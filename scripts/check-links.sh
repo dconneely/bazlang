@@ -43,7 +43,10 @@ fi
 # four consecutive scheduled runs (2026-10-03 to -06), confirmed 2026-10-07 still returning 200
 # from elsewhere. Only the /download/ paths are excluded; archive.org item and details pages are
 # still checked.
-: "${EXCLUDE:=theqlforum\.com|element\.zxfiles\.net|fruitcake\.plus\.com|manpages\.ubuntu\.com|archive\.org/download/}"
+# interface1.net (Scorpion ZS-256 page, cited in docs/research/0009) often times out from GitHub's
+# runner network - three of four checks on 2027-01-01, two of them 5 minutes apart - while returning
+# 200 in under 0.3 seconds from elsewhere the same day.
+: "${EXCLUDE:=theqlforum\.com|element\.zxfiles\.net|fruitcake\.plus\.com|manpages\.ubuntu\.com|archive\.org/download/|interface1\.net}"
 
 # Transient rate-limiting from whichever host is having a bad day (seen on
 # blog.tynemouthsoftware.co.uk and news.ycombinator.com on different runs, different URLs each
