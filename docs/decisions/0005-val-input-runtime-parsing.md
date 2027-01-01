@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-08-03
+date: 2027-01-01
 decision-makers: David Conneely
 ---
 
@@ -19,7 +19,7 @@ a missed caching opportunity.
 
 - Cache the lowered AST once per source string, the way ordinary literals and operators are resolved
   once at lowering time.
-- Memoize keyed on the runtime string content, storing the lowered AST - never a result - so a
+- Memoise keyed on the runtime string content, storing the lowered AST - never a result - so a
   repeated identical string skips re-parsing.
 - Keep re-parsing and re-lowering on every call, as today.
 
@@ -28,12 +28,12 @@ a missed caching opportunity.
 Chosen option: keep re-parsing every call, because the operand is a runtime string value (`VAL A$`,
 an `INPUT` line) that can differ on every call - there is no stable AST node to cache against the
 way a literal has, so the first option is simply wrong (it would evaluate a stale expression against
-a changed variable). Even the correct memoized form has marginal value: numeric `INPUT` can never
+a changed variable). Even the correct memoised form has marginal value: numeric `INPUT` can never
 hit, since each entry is a fresh string, and `VAL` only hits when the identical string recurs, which
 a programmer can usually hoist out of a loop themselves. It also erodes fidelity - authentic ZX
 BASIC `VAL` is slow precisely because it re-parses.
 
-This decision does not settle whether memoization is ever worth adding - it settles that it must
+This decision does not settle whether memoisation is ever worth adding - it settles that it must
 never be the _literal-style_ cache, and that its value is speculative rather than demonstrated.
 
 ### Consequences
@@ -41,7 +41,7 @@ never be the _literal-style_ cache, and that its value is speculative rather tha
 - Good, because it is correct by construction: no risk of evaluating a cached AST against a variable
   whose value has since changed.
 - Bad, because it forgoes a possible (marginal) performance win on repeated identical `VAL` calls.
-- Neutral: if a value-keyed memoization is ever implemented, it must re-lower with the _current_
+- Neutral: if a value-keyed memoisation is ever implemented, it must re-lower with the _current_
   call's line number every time rather than reuse a tree lowered against a stale one - a `BIN`
   literal's value resolves using the `lineNumber` `AstLowering.lowerNum`/`lowerStr` were called
   with, for the "exceeds 64 digits" error's line attribution.

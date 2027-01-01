@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-09-19
+date: 2027-01-01
 decision-makers: David Conneely
 ---
 
@@ -96,10 +96,10 @@ Not settled by this decision:
 - Good, because the change is confined to `JavaSoundSpeaker`'s internals - `VirtualSpeaker`'s
   interface contract (`beep`/`stopBeep`) is unaffected, so headless implementations and existing
   tests are untouched.
-- Good, because the new math (`applyBeepEdgeFilter`) is a small, pure, package-visible function unit
-  tested the same way `squareWaveAverage`/`frequencyForPitch` already are (`JavaSoundSpeakerTest`) -
-  convergence, stability, and the rise-faster-than-fall asymmetry are all directly assertable
-  without an audio device.
+- Good, because the new maths (`applyBeepEdgeFilter`) is a small, pure, package-visible function
+  unit tested the same way `squareWaveAverage`/`frequencyForPitch` already are
+  (`JavaSoundSpeakerTest`) - convergence, stability, and the rise-faster-than-fall asymmetry are all
+  directly assertable without an audio device.
 - Bad, because even Fuse's own constants are "nominal," not a verified real-hardware measurement -
   whether they sound right for BazLang's own output pipeline needs a subjective by-ear comparison
   against reference recordings, which no automated test can perform; only the filter's mathematical
