@@ -114,7 +114,7 @@
 4220 LET ip = i + 1 : IF ip >= n1 THEN LET ip = ip - n1
 4230 LET jp = j + 1 : IF jp >= n2 THEN LET jp = jp - n2
 4240 LET faces(idx, 8) = i * n2 + jp + 1 : LET faces(idx, 9) = ip * n2 + jp + 1 : LET faces(idx, 10) = ip * n2 + j + 1
-4250 REM ### Checkerboard parity: neighbouring panels always differ, so they use different colour slots ###
+4250 REM ### Chequerboard parity: neighbouring panels always differ, so they use different colour slots ###
 4260 LET faces(idx, 11) = (i + j) - 2 * INT ((i + j) / 2)
 4270 NEXT j
 4280 NEXT i

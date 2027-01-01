@@ -196,7 +196,7 @@ public class AntlrParser {
     record Numbered(int lineNumber, String statementText) implements ParsedLine {}
 
     /**
-     * An immediate-mode statement (unnumbered, or entered as line 0) to execute right away.
+     * An immediate-mode statement (unnumbered, or entered as line 0) to execute immediately.
      *
      * @param statements the parsed statement tree.
      */

@@ -42,7 +42,7 @@
 3210 IF bx > 158 THEN LET s1 = s1 + 1 : APLAY "T240N2c2e3g" : GO TO 6000
 3300 REM --- Render Board ---
 3310 FAST : CLS
-3320 REM --- Draw Center Court Net ---
+3320 REM --- Draw Centre Court Net ---
 3330 INK 7
 3340 FOR ny = 4 TO 96 STEP 6
 3350 PLOT 80 + ox, ny + oy : DRAW 0, 2
