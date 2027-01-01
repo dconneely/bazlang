@@ -67,7 +67,7 @@ this record only replaces the implementation detail it got wrong.
 - Good, because the backlog/latency bug is gone by construction: nothing is ever written that was
   not explicitly requested, so there is no buffer of silence to land behind.
 - Good, because the design is simpler than predicted - no second thread, no cross-thread handoff, no
-  synchronization beyond the lock already needed for the shared line/render-position state.
+  synchronisation beyond the lock already needed for the shared line/render-position state.
 - Bad, because `playFrame` now blocks the calling thread for roughly `durationSeconds` once the
   buffer is saturated - callers must keep individual calls short enough to stay responsive to BREAK;
   this was already true of the pull loop's ~20ms cadence, so nothing new had to be built for it.
