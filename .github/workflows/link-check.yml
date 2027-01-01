@@ -15,7 +15,7 @@ jobs:
   lychee:
     name: "lychee"
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     permissions:
       contents: read
     steps:
@@ -51,19 +51,31 @@ jobs:
       # report into the plain step log too - `gh run view --log` alone is then enough to diagnose
       # a failure, no browser needed. The report quotes error text from remote hosts, so the log
       # copy is wrapped in stop-commands to keep a `::` line in it from acting as a workflow command.
+      #
+      # The sites cited here are often briefly down or slow from GitHub's network, so a failed check
+      # runs once more after a wait, and only links that fail the second check fail the job. lychee
+      # exits with 2 for failed links; any other error is not worth retrying.
       - name: Check links
         shell: bash
         run: |
-          set +e
-          sh scripts/check-links.sh --format markdown --output lychee-report.md
-          status=$?
-          set -e
-          token="$(openssl rand -hex 16)"
-          echo "::group::lychee report"
-          echo "::stop-commands::${token}"
-          cat lychee-report.md
-          echo "::${token}::"
-          echo "::endgroup::"
+          check_links() {
+            rm -f lychee-report.md
+            status=0
+            sh scripts/check-links.sh --format markdown --output lychee-report.md || status=$?
+            token="$(openssl rand -hex 16)"
+            echo "::group::lychee report ($1)"
+            echo "::stop-commands::${token}"
+            cat lychee-report.md || echo "(no report written)"
+            echo "::${token}::"
+            echo "::endgroup::"
+          }
+
+          check_links "first attempt"
+          if [ "$status" -eq 2 ]; then
+            echo "Some links failed; checking again in 5 minutes."
+            sleep 300
+            check_links "second attempt"
+          fi
           exit "$status"
 
       # Fenced rather than rendered, for the same reason: remote error text must not become links
